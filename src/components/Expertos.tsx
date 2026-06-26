@@ -8,10 +8,10 @@ export default function Expertos() {
   const expertsData: Expert[] = [
     {
       id: "exp1",
-      name: "Dra. Valentina Rojas",
+      name: "Dr. Valentín Rojas",
       role: "Dermatología Clínica & Integral",
       description: "Especialista con amplio recorrido clínico en el manejo de barreras cutáneas sensibles, acné severo, rosácea inflamatoria y mapeo dermatológico de lunares preventivos.",
-      image: "https://images.unsplash.com/photo-1594824813573-246434de83fb?q=80&w=400&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=500&auto=format&fit=crop",
       specialties: ["Acné Clínico", "Rosácea", "Lunares", "Piel Sensible"],
     },
     {

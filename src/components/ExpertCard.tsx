@@ -11,8 +11,9 @@ interface ExpertCardProps {
 
 export default function ExpertCard({ expert, index }: ExpertCardProps) {
   // WhatsApp booking link for specific doctor
+  const article = expert.name.startsWith("Dr. ") ? "el" : "la";
   const waUrl = `https://wa.me/56933821258?text=${encodeURIComponent(
-    `Hola Dermavida, me gustaría agendar una evaluación con la ${expert.name}. ¿Me podrían indicar la disponibilidad?`
+    `Hola Dermavida, me gustaría agendar una evaluación con ${article} ${expert.name}. ¿Me podrían indicar la disponibilidad?`
   )}`;
 
   return (
