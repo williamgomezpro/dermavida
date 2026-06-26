@@ -1,0 +1,6 @@
+{
+  "name": "Dermavida",
+  "description": "Centro dermatológico en Providencia especializado en dermatología clínica, estética avanzada, tricología y tratamientos láser.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

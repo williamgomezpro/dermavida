@@ -1,0 +1,69 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  
+  /* Custom color variables from Dermavida premium palette */
+  --color-gold-primary: #B48945;
+  --color-gold-soft: #D6B273;
+  --color-beige-warm: #F4EFE7;
+  --color-marfil: #FAF7F1;
+  --color-cafe: #3A2E25;
+  --color-sage: #AAB8A2;
+  --color-white-warm: #FFFDF8;
+  --color-black-pure: #000000;
+  
+  /* Smooth scroll support */
+  --scroll-behavior: smooth;
+}
+
+/* Custom styles for liquid glassmorphism, glowing gold shadows and smooth animations */
+.glass-premium {
+  background: rgba(255, 253, 248, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(180, 137, 69, 0.15);
+}
+
+.glass-dark {
+  background: rgba(15, 12, 10, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(214, 178, 115, 0.12);
+}
+
+.shadow-gold-subtle {
+  box-shadow: 0 10px 30px -15px rgba(180, 137, 69, 0.2);
+}
+
+.shadow-gold-hover {
+  box-shadow: 0 15px 40px -10px rgba(180, 137, 69, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: var(--color-white-warm);
+  color: var(--color-cafe);
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar for an editorial feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-white-warm);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold-soft);
+}
