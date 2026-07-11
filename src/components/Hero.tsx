@@ -17,11 +17,11 @@ export default function Hero() {
           {/* Mobile version (max 800px) */}
           <source 
             media="(max-width: 768px)" 
-            srcSet="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO=w800" 
+            srcSet="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w800" 
           />
           {/* Desktop version (max 1920px) */}
           <img
-            src="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO=w1920"
+            src="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w1920"
             alt="Tratamiento Facial Dermavida"
             width="1920"
             height="1080"
