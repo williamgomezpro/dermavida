@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { Sparkles, Calendar, ArrowRight, ShieldCheck, Award, Heart } from "lucide-react";
 
 export default function Hero() {
@@ -17,11 +16,11 @@ export default function Hero() {
           {/* Mobile version (max 800px) */}
           <source 
             media="(max-width: 768px)" 
-            srcSet="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w800-rw" 
+            srcSet="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML&w=800&output=webp" 
           />
           {/* Desktop version (max 1920px) */}
           <img
-            src="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w1920-rw"
+            src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML&w=1920&output=webp"
             alt="Tratamiento Facial Dermavida"
             width="1920"
             height="1080"
@@ -47,11 +46,8 @@ export default function Hero() {
         <div className="lg:col-span-7 flex flex-col items-start text-left">
           
           {/* H1 Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-            className="font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight text-cafe tracking-tight mb-6"
+          <h1
+            className="animate-fade-in-up-delay-1 font-serif text-4xl md:text-5xl lg:text-6xl font-normal leading-tight text-cafe tracking-tight mb-6"
           >
             Tu piel puede verse más <br className="hidden md:block" />
             <span className="relative inline-block text-gold-primary italic font-serif font-semibold">
@@ -68,24 +64,18 @@ export default function Hero() {
               segura.
               <span className="absolute left-0 bottom-1 w-full h-[3px] bg-gold-soft/30 rounded" />
             </span>
-          </motion.h1>
+          </h1>
 
           {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-base md:text-lg font-light text-cafe leading-relaxed max-w-2xl mb-8"
+          <p
+            className="animate-fade-in-up-delay-2 text-base md:text-lg font-light text-cafe leading-relaxed max-w-2xl mb-8"
           >
             Tratamientos personalizados para cuidar tu piel, tu cabello y tu confianza con criterio profesional y resultados naturales.
-          </motion.p>
+          </p>
 
           {/* Chips de Categorías */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.45 }}
-            className="flex flex-wrap gap-2 md:gap-3 mb-10"
+          <div
+            className="animate-fade-in-delay-3 flex flex-wrap gap-2 md:gap-3 mb-10"
           >
             {["Dermatología clínica", "Estética avanzada", "Tricología", "Depilación láser"].map((chip, index) => (
               <span
@@ -95,14 +85,11 @@ export default function Hero() {
                 {chip}
               </span>
             ))}
-          </motion.div>
+          </div>
 
           {/* Actions CTA buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10"
+          <div
+            className="animate-fade-in-up-delay-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto mb-10"
           >
             <a
               href={waUrl}
@@ -121,14 +108,11 @@ export default function Hero() {
               <span>Ver tratamientos</span>
               <ArrowRight className="w-4 h-4" />
             </a>
-          </motion.div>
+          </div>
 
           {/* Trust indicators (Pilar de Confianza CRO / Neuromarketing) */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.75 }}
-            className="grid grid-cols-3 gap-6 border-t border-gold-primary/10 pt-6 w-full max-w-lg"
+          <div
+            className="animate-fade-in-delay-3 grid grid-cols-3 gap-6 border-t border-gold-primary/10 pt-6 w-full max-w-lg"
           >
             <div className="flex items-center gap-2.5">
               <span className="p-1 rounded-lg bg-sage/20 text-cafe">
@@ -150,27 +134,21 @@ export default function Hero() {
               </span>
               <span className="text-xs font-semibold text-cafe leading-tight">Evaluación profesional</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Microcopy reducción de fricción */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1, delay: 0.9 }}
-            className="text-[11px] text-cafe/40 font-light mt-3 pl-1"
+          <p
+            className="animate-fade-in-delay-3 text-[11px] text-cafe/40 font-light mt-3 pl-1"
           >
             * Agenda fácil. Atención cercana. Evaluación profesional. Respuesta rápida.
-          </motion.p>
+          </p>
         </div>
 
         {/* Right column: Optional decorative elements / Badge details (hidden in mobile for focal speed) */}
         <div className="lg:col-span-5 hidden lg:flex justify-end relative">
           {/* Cinematic liquid glass floating badge */}
-          <motion.div
-            initial={{ opacity: 0, x: 50, scale: 0.9 }}
-            animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ type: "spring", stiffness: 100, damping: 25, delay: 0.45 }}
-            className="glass-premium border border-gold-primary/20 shadow-xl rounded-3xl p-6 max-w-xs relative overflow-hidden"
+          <div
+            className="animate-fade-in-up-delay-4 glass-premium border border-gold-primary/20 shadow-xl rounded-3xl p-6 max-w-xs relative overflow-hidden"
           >
             <div className="absolute -top-12 -right-12 w-24 h-24 bg-gold-soft/10 rounded-full blur-2xl" />
             
@@ -192,7 +170,7 @@ export default function Hero() {
               <span className="text-[10px] font-semibold tracking-wider text-cafe/50 uppercase">Clínica Providencia</span>
               <span className="text-[10px] text-gold-primary font-bold">100% Personalizado</span>
             </div>
-          </motion.div>
+          </div>
         </div>
 
       </div>
