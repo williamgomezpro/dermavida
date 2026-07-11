@@ -1,11 +1,14 @@
+import React, { Suspense } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Nosotros from "./components/Nosotros";
-import Tratamientos from "./components/Tratamientos";
-import Resenas from "./components/Resenas";
-import Expertos from "./components/Expertos";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
-import Footer from "./components/Footer";
+
+// Lazy load components that are below the fold to reduce initial JS payload
+const Nosotros = React.lazy(() => import("./components/Nosotros"));
+const Tratamientos = React.lazy(() => import("./components/Tratamientos"));
+const Resenas = React.lazy(() => import("./components/Resenas"));
+const Expertos = React.lazy(() => import("./components/Expertos"));
+const Footer = React.lazy(() => import("./components/Footer"));
 
 export default function App() {
   return (
@@ -19,21 +22,26 @@ export default function App() {
         {/* Full screen cinematic Hero */}
         <Hero />
 
-        {/* Philosophy & Nosotros (Black premium theme) */}
-        <Nosotros />
+        {/* Suspense boundary for lazy loaded components */}
+        <Suspense fallback={<div className="h-32 flex items-center justify-center text-gold-primary/50 text-sm">Cargando secciones...</div>}>
+          {/* Philosophy & Nosotros (Black premium theme) */}
+          <Nosotros />
 
-        {/* Clinical, Esthetic, Trichology Treatments (Ivory theme) */}
-        <Tratamientos />
+          {/* Clinical, Esthetic, Trichology Treatments (Ivory theme) */}
+          <Tratamientos />
 
-        {/* Verified Patient Reviews (White-warm card carousel/grid) */}
-        <Resenas />
+          {/* Verified Patient Reviews (White-warm card carousel/grid) */}
+          <Resenas />
 
-        {/* Doctor and Specialist experts (Ivory theme) */}
-        <Expertos />
+          {/* Doctor and Specialist experts (Ivory theme) */}
+          <Expertos />
+        </Suspense>
       </main>
 
       {/* Footer & Contact & Legal Medical Disclaimer (Black premium theme) */}
-      <Footer />
+      <Suspense fallback={null}>
+        <Footer />
+      </Suspense>
 
       {/* Floating high-conversion WhatsApp support trigger */}
       <FloatingWhatsApp />
