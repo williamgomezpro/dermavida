@@ -129,9 +129,9 @@ export default function Nosotros() {
           className="mt-16 md:mt-24 p-8 rounded-3xl border border-gold-primary/15 bg-gradient-to-r from-cafe/40 to-black-pure text-center max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6"
         >
           <div className="text-left">
-            <h4 className="text-xl md:text-2xl font-serif text-white-warm mb-1">
+            <h3 className="text-xl md:text-2xl font-serif text-white-warm mb-1">
               ¿No sabes qué tratamiento es el adecuado para ti?
-            </h4>
+            </h3>
             <p className="text-xs md:text-sm font-light text-marfil/60">
               No empieces con dudas. Agenda hoy una evaluación integral para que diseñemos tu plan de salud personalizado.
             </p>

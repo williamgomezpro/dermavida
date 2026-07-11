@@ -1,9 +1,9 @@
 import React, { Suspense } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import FloatingWhatsApp from "./components/FloatingWhatsApp";
 
 // Lazy load components that are below the fold to reduce initial JS payload
+const FloatingWhatsApp = React.lazy(() => import("./components/FloatingWhatsApp"));
 const Nosotros = React.lazy(() => import("./components/Nosotros"));
 const Tratamientos = React.lazy(() => import("./components/Tratamientos"));
 const Resenas = React.lazy(() => import("./components/Resenas"));
@@ -44,7 +44,9 @@ export default function App() {
       </Suspense>
 
       {/* Floating high-conversion WhatsApp support trigger */}
-      <FloatingWhatsApp />
+      <Suspense fallback={null}>
+        <FloatingWhatsApp />
+      </Suspense>
       
     </div>
   );

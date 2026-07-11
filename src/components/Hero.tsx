@@ -17,11 +17,11 @@ export default function Hero() {
           {/* Mobile version (max 800px) */}
           <source 
             media="(max-width: 768px)" 
-            srcSet="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w800" 
+            srcSet="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w800-rw" 
           />
           {/* Desktop version (max 1920px) */}
           <img
-            src="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w1920"
+            src="https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML=w1920-rw"
             alt="Tratamiento Facial Dermavida"
             width="1920"
             height="1080"
@@ -75,7 +75,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-base md:text-lg font-light text-cafe/80 leading-relaxed max-w-2xl mb-8"
+            className="text-base md:text-lg font-light text-cafe leading-relaxed max-w-2xl mb-8"
           >
             Tratamientos personalizados para cuidar tu piel, tu cabello y tu confianza con criterio profesional y resultados naturales.
           </motion.p>
@@ -90,7 +90,7 @@ export default function Hero() {
             {["Dermatología clínica", "Estética avanzada", "Tricología", "Depilación láser"].map((chip, index) => (
               <span
                 key={index}
-                className="text-[11px] md:text-xs font-semibold px-4 py-2 rounded-full bg-white-warm border border-gold-primary/10 text-cafe/80 shadow-sm shadow-gold-subtle/5 hover:border-gold-primary/30 hover:bg-beige-warm transition-all duration-300"
+                className="text-[11px] md:text-xs font-semibold px-4 py-2 rounded-full bg-white-warm border border-gold-primary/20 text-cafe shadow-sm shadow-gold-subtle/5 hover:border-gold-primary/50 hover:bg-beige-warm transition-all duration-300"
               >
                 {chip}
               </span>
@@ -134,21 +134,21 @@ export default function Hero() {
               <span className="p-1 rounded-lg bg-sage/20 text-cafe">
                 <Heart className="w-4 h-4 text-gold-primary" />
               </span>
-              <span className="text-xs font-semibold text-cafe/80 leading-tight">Atención cercana</span>
+              <span className="text-xs font-semibold text-cafe leading-tight">Atención cercana</span>
             </div>
             
             <div className="flex items-center gap-2.5">
               <span className="p-1 rounded-lg bg-sage/20 text-cafe">
                 <Award className="w-4 h-4 text-gold-primary" />
               </span>
-              <span className="text-xs font-semibold text-cafe/80 leading-tight">Resultados naturales</span>
+              <span className="text-xs font-semibold text-cafe leading-tight">Resultados naturales</span>
             </div>
 
             <div className="flex items-center gap-2.5">
               <span className="p-1 rounded-lg bg-sage/20 text-cafe">
                 <ShieldCheck className="w-4 h-4 text-gold-primary" />
               </span>
-              <span className="text-xs font-semibold text-cafe/80 leading-tight">Evaluación profesional</span>
+              <span className="text-xs font-semibold text-cafe leading-tight">Evaluación profesional</span>
             </div>
           </motion.div>
 
