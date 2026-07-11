@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { Eye, Shield, Users, Award, HelpCircle } from "lucide-react";
 import SectionTitle from "./SectionTitle";
 
@@ -53,12 +52,8 @@ export default function Nosotros() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 md:gap-16 items-center">
           
           {/* Left Column: Visual image (placeholders for instagram override) */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:col-span-5 relative group"
+          <div
+            className="animate-fade-in-up lg:col-span-5 relative group"
           >
             {/* Visual Frame */}
             <div className="absolute inset-0 border border-gold-primary/20 rounded-3xl translate-x-3 translate-y-3 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform duration-500 pointer-events-none" />
@@ -82,20 +77,17 @@ export default function Nosotros() {
                 </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Values grid */}
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             {values.map((val, idx) => {
               const Icon = val.icon;
               return (
-                <motion.div
+                <div
                   key={idx}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: idx * 0.1, ease: "easeOut" }}
-                  className="p-6 rounded-2xl glass-dark border border-gold-primary/10 hover:border-gold-primary/30 transition-all duration-300 text-left flex flex-col justify-between"
+                  style={{ animationDelay: `${idx * 0.15}s` }}
+                  className="animate-fade-in-up opacity-0 p-6 rounded-2xl glass-dark border border-gold-primary/10 hover:border-gold-primary/30 transition-all duration-300 text-left flex flex-col justify-between"
                 >
                   <div>
                     {/* Icon wrapper */}
@@ -113,7 +105,7 @@ export default function Nosotros() {
                       {val.description}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               );
             })}
           </div>
@@ -121,12 +113,9 @@ export default function Nosotros() {
         </div>
 
         {/* Dynamic call to action row (reduces friction) */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="mt-16 md:mt-24 p-8 rounded-3xl border border-gold-primary/15 bg-gradient-to-r from-cafe/40 to-black-pure text-center max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6"
+        <div
+          className="animate-fade-in-up opacity-0 mt-16 md:mt-24 p-8 rounded-3xl border border-gold-primary/15 bg-gradient-to-r from-cafe/40 to-black-pure text-center max-w-4xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6"
+          style={{ animationDelay: '0.2s' }}
         >
           <div className="text-left">
             <h3 className="text-xl md:text-2xl font-serif text-white-warm mb-1">
@@ -146,7 +135,7 @@ export default function Nosotros() {
           >
             QUIERO UNA EVALUACIÓN
           </a>
-        </motion.div>
+        </div>
 
       </div>
     </section>

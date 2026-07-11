@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "motion/react";
 import { Star, Quote } from "lucide-react";
 import { Review } from "../types";
 
@@ -11,11 +10,7 @@ interface ReviewCardProps {
 
 export default function ReviewCard({ review, index }: ReviewCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      whileInView={{ opacity: 1, scale: 1 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5, delay: index * 0.1, ease: "easeOut" }}
+    <div
       className="relative flex flex-col justify-between p-7 rounded-3xl glass-premium shadow-gold-subtle hover:shadow-gold-hover border border-gold-primary/10 transition-all duration-300 min-h-[220px] group"
     >
       {/* Decorative quote icon */}
@@ -60,6 +55,6 @@ export default function ReviewCard({ review, index }: ReviewCardProps) {
           </span>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

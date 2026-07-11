@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import SectionTitle from "./SectionTitle";
 import ReviewCard from "./ReviewCard";
 import { Review } from "../types";
@@ -67,11 +66,7 @@ export default function Resenas() {
         </div>
 
         {/* CTA Intermedio (CRO Engagement Nudge) */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+        <div
           className="max-w-4xl mx-auto p-8 md:p-12 rounded-[32px] bg-gradient-to-tr from-marfil to-beige-warm border border-gold-primary/20 shadow-gold-subtle text-center relative overflow-hidden group"
         >
           {/* Decorative element */}
@@ -111,7 +106,7 @@ export default function Resenas() {
             </p>
 
           </div>
-        </motion.div>
+        </div>
 
       </div>
     </section>

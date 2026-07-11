@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { MessageCircle, X } from "lucide-react";
 
 export default function FloatingWhatsApp() {
@@ -21,13 +20,9 @@ export default function FloatingWhatsApp() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-none">
       {/* Tooltip Nudge (CRO) */}
-      <AnimatePresence>
+      
         {showTooltip && (
-          <motion.div
-            initial={{ opacity: 0, y: 15, scale: 0.9 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 300, damping: 25 }}
+          <div
             className="pointer-events-auto relative max-w-xs bg-white-warm text-cafe border border-gold-primary/20 shadow-xl rounded-2xl p-4 flex gap-3 shadow-gold-subtle"
           >
             {/* Close button */}
@@ -66,21 +61,16 @@ export default function FloatingWhatsApp() {
                 Preguntar ahora &rarr;
               </a>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
+      
 
       {/* Floating Button */}
-      <motion.a
+      <a
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Agendar reserva por WhatsApp"
-        initial={{ scale: 0, rotate: -45 }}
-        animate={{ scale: 1, rotate: 0 }}
-        transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1 }}
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
         className="pointer-events-auto flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-[#25D366] text-white shadow-lg shadow-green-500/20 hover:shadow-green-500/40 hover:bg-[#20ba5a] transition-all duration-300 relative group"
       >
         {/* Pulsing ring */}
@@ -92,7 +82,7 @@ export default function FloatingWhatsApp() {
         <span className="absolute right-20 bg-cafe text-white-warm text-xs font-medium px-3 py-1.5 rounded-lg opacity-0 translate-x-2 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 whitespace-nowrap shadow-md border border-gold-primary/10">
           ¿Dudas? Chatea con nosotros
         </span>
-      </motion.a>
+      </a>
     </div>
   );
 }

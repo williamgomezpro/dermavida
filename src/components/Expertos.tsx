@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import SectionTitle from "./SectionTitle";
 import ExpertCard from "./ExpertCard";
 import { Expert } from "../types";
@@ -52,18 +51,14 @@ export default function Expertos() {
         />
 
         {/* Informative Developer/Client Note (as explicitly requested by the user) */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+        <div
           className="mb-10 max-w-2xl mx-auto bg-beige-warm/60 border border-gold-primary/15 rounded-2xl p-4 flex gap-3 text-left"
         >
           <Info className="w-5 h-5 text-gold-primary mt-0.5 flex-shrink-0" />
           <div className="text-xs text-cafe/75 leading-relaxed">
             <span className="font-semibold text-cafe">Nota de integración:</span> Reemplazar estos perfiles con los nombres, biografías y fotografías reales del equipo clínico del centro Dermavida.
           </div>
-        </motion.div>
+        </div>
 
         {/* 3-Column Profile Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
@@ -73,17 +68,13 @@ export default function Expertos() {
         </div>
 
         {/* Interactive clinic trust pillar badge below cards */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.4 }}
+        <div
           className="mt-16 text-center"
         >
           <span className="text-[11px] font-semibold text-gold-primary bg-white-warm px-4 py-2 rounded-full border border-gold-primary/10 uppercase tracking-[0.18em] shadow-sm">
             Atención ética &middot; Acompañamiento profesional personalizado
           </span>
-        </motion.div>
+        </div>
 
       </div>
     </section>
