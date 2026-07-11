@@ -1,18 +1,7 @@
-import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Sparkles, Calendar, ArrowRight, ShieldCheck, Award, Heart } from "lucide-react";
 
 export default function Hero() {
-  const [isDesktop, setIsDesktop] = useState(true);
-
-  useEffect(() => {
-    // Only load the heavy video payload if the screen is large enough (desktop)
-    const checkIsDesktop = () => setIsDesktop(window.innerWidth > 768);
-    checkIsDesktop();
-    window.addEventListener("resize", checkIsDesktop);
-    return () => window.removeEventListener("resize", checkIsDesktop);
-  }, []);
-
   const waUrl = `https://wa.me/56933821258?text=${encodeURIComponent(
     "Hola Dermavida, vengo de la web y me gustaría reservar una hora de atención. ¿Qué horas tienen disponibles?"
   )}`;
@@ -20,35 +9,15 @@ export default function Hero() {
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden bg-white-warm">
       
-      {/* BACKGROUND CLINICAL VISUALS (Hybrid Video & Image Fallback) */}
+      {/* BACKGROUND CLINICAL VISUALS (Image Fallback) */}
       <div className="absolute inset-0 z-0">
         
-        {/* VIDEO ELEMENT (Auto-reproduce, silent, playsinline for iOS, covered scale) */}
-        {isDesktop ? (
-          <video
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="none"
-            poster="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO"
-            className="w-full h-full object-cover object-center filter saturate-[0.85] contrast-[1.01]"
-          >
-            <source src="https://docs.google.com/uc?export=download&id=1xOEigo3js7umv30sAat0FFBzeFQMjgcl" type="video/mp4" />
-            <source src="https://lh3.googleusercontent.com/d/1xOEigo3js7umv30sAat0FFBzeFQMjgcl" type="video/quicktime" />
-            <img
-              src="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO"
-              alt="Tratamiento Facial Dermavida"
-              className="w-full h-full object-cover object-center"
-            />
-          </video>
-        ) : (
-          <img
-            src="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO"
-            alt="Tratamiento Facial Dermavida"
-            className="w-full h-full object-cover object-center filter saturate-[0.85] contrast-[1.01]"
-          />
-        )}
+        {/* IMAGE ELEMENT */}
+        <img
+          src="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO"
+          alt="Tratamiento Facial Dermavida"
+          className="w-full h-full object-cover object-center filter saturate-[0.85] contrast-[1.01]"
+        />
         
         {/* LIGHT LUMINOUS CLINICAL OVERLAY */}
         <div className="absolute inset-0 bg-gradient-to-r from-white-warm/95 via-white-warm/85 to-transparent md:block hidden" />
