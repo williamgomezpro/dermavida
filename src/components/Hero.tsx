@@ -12,12 +12,24 @@ export default function Hero() {
       {/* BACKGROUND CLINICAL VISUALS (Image Fallback) */}
       <div className="absolute inset-0 z-0">
         
-        {/* IMAGE ELEMENT */}
-        <img
-          src="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO"
-          alt="Tratamiento Facial Dermavida"
-          className="w-full h-full object-cover object-center filter saturate-[0.85] contrast-[1.01]"
-        />
+        {/* IMAGE ELEMENT - Optimized for LCP */}
+        <picture>
+          {/* Mobile version (max 800px) */}
+          <source 
+            media="(max-width: 768px)" 
+            srcSet="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO=w800" 
+          />
+          {/* Desktop version (max 1920px) */}
+          <img
+            src="https://lh3.googleusercontent.com/d/1IHU-n6wBww5eM-Cui5YfQ0PZpvMgpLUO=w1920"
+            alt="Tratamiento Facial Dermavida"
+            width="1920"
+            height="1080"
+            fetchPriority="high"
+            loading="eager"
+            className="w-full h-full object-cover object-center filter saturate-[0.85] contrast-[1.01]"
+          />
+        </picture>
         
         {/* LIGHT LUMINOUS CLINICAL OVERLAY */}
         <div className="absolute inset-0 bg-gradient-to-r from-white-warm/95 via-white-warm/85 to-transparent md:block hidden" />

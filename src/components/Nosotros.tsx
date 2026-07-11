@@ -67,6 +67,8 @@ export default function Nosotros() {
               <img
                 src="https://images.unsplash.com/photo-1629909615184-74f495363b67?q=80&w=800&auto=format&fit=crop"
                 alt="Clínica Dermavida Providencia"
+                width="800"
+                height="1000"
                 className="w-full h-full object-cover filter brightness-90 saturate-[0.85] group-hover:scale-105 transition-transform duration-700 ease-out"
                 loading="lazy"
               />

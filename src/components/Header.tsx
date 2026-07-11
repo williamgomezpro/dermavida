@@ -51,6 +51,8 @@ export default function Header() {
             <img
               src="https://lh3.googleusercontent.com/d/1pqRaB6_FskBVDOvBKka2ktKbMenOWCBu"
               alt="Dermavida Logo"
+              width="180"
+              height="64"
               referrerPolicy="no-referrer"
               className="h-12 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />

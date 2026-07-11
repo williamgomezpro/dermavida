@@ -29,6 +29,8 @@ export default function ExpertCard({ expert, index }: ExpertCardProps) {
         <img
           src={expert.image}
           alt={expert.name}
+          width="500"
+          height="500"
           className="w-full h-full object-cover object-top filter contrast-[1.02] saturate-[0.98] group-hover:scale-105 transition-transform duration-700 ease-out"
           loading="lazy"
         />
