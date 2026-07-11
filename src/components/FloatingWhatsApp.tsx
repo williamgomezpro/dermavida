@@ -44,6 +44,7 @@ export default function FloatingWhatsApp() {
               <img
                 src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=150&auto=format&fit=crop"
                 alt="Soporte Dermavida"
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
               <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-white-warm animate-ping" />

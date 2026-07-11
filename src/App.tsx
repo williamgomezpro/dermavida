@@ -11,6 +11,14 @@ const Expertos = React.lazy(() => import("./components/Expertos"));
 const Footer = React.lazy(() => import("./components/Footer"));
 
 export default function App() {
+  const [loadInteractive, setLoadInteractive] = React.useState(false);
+
+  React.useEffect(() => {
+    // Delay loading interactive components to prioritize LCP and initial render
+    const timer = setTimeout(() => setLoadInteractive(true), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div className="relative min-h-screen bg-white-warm selection:bg-gold-primary/30 selection:text-cafe">
       
@@ -44,9 +52,11 @@ export default function App() {
       </Suspense>
 
       {/* Floating high-conversion WhatsApp support trigger */}
-      <Suspense fallback={null}>
-        <FloatingWhatsApp />
-      </Suspense>
+      {loadInteractive && (
+        <Suspense fallback={null}>
+          <FloatingWhatsApp />
+        </Suspense>
+      )}
       
     </div>
   );
