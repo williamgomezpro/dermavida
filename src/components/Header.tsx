@@ -48,11 +48,12 @@ export default function Header() {
             aria-label="Dermavida Inicio"
           >
             <img
-              src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1pqRaB6_FskBVDOvBKka2ktKbMenOWCBu&w=360&output=webp"
+              src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1pqRaB6_FskBVDOvBKka2ktKbMenOWCBu&w=200&q=70&output=webp"
               alt="Dermavida Logo"
               width="180"
               height="64"
               referrerPolicy="no-referrer"
+              fetchPriority="high"
               className="h-12 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </a>

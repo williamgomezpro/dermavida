@@ -16,11 +16,11 @@ export default function Hero() {
           {/* Mobile version (max 800px) */}
           <source 
             media="(max-width: 768px)" 
-            srcSet="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML&w=800&output=webp" 
+            srcSet="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML&w=800&q=70&output=webp" 
           />
           {/* Desktop version (max 1920px) */}
           <img
-            src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML&w=1920&output=webp"
+            src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1N1P8ZZZZWlEDslmXrYq0C4QysUz1qaML&w=1920&q=75&output=webp"
             alt="Tratamiento Facial Dermavida"
             width="1920"
             height="1080"

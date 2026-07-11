@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
+import { LazyLoad } from "./components/LazyLoad";
 
 // Lazy load components that are below the fold to reduce initial JS payload
 const FloatingWhatsApp = React.lazy(() => import("./components/FloatingWhatsApp"));
@@ -14,9 +15,29 @@ export default function App() {
   const [loadInteractive, setLoadInteractive] = React.useState(false);
 
   React.useEffect(() => {
-    // Delay loading interactive components to prioritize LCP and initial render
-    const timer = setTimeout(() => setLoadInteractive(true), 1500);
-    return () => clearTimeout(timer);
+    // Wait for the window to fully load before initializing heavy interactive background tasks
+    const handleLoad = () => {
+      setTimeout(() => setLoadInteractive(true), 1500); // Wait a bit after load to prioritize paint
+    };
+
+    if (document.readyState === 'complete') {
+      handleLoad();
+    } else {
+      window.addEventListener('load', handleLoad);
+    }
+    
+    // Fallback: Also trigger on interaction
+    const interactionEvents = ['scroll', 'touchstart', 'mousemove'];
+    const handleInteraction = () => {
+      setLoadInteractive(true);
+      interactionEvents.forEach(e => window.removeEventListener(e, handleInteraction));
+    };
+    interactionEvents.forEach(e => window.addEventListener(e, handleInteraction, { once: true, passive: true }));
+
+    return () => {
+      window.removeEventListener('load', handleLoad);
+      interactionEvents.forEach(e => window.removeEventListener(e, handleInteraction));
+    };
   }, []);
 
   return (
@@ -33,22 +54,32 @@ export default function App() {
         {/* Suspense boundary for lazy loaded components */}
         <Suspense fallback={<div className="h-32 flex items-center justify-center text-gold-primary/50 text-sm">Cargando secciones...</div>}>
           {/* Philosophy & Nosotros (Black premium theme) */}
-          <Nosotros />
+          <LazyLoad rootMargin="400px">
+            <Nosotros />
+          </LazyLoad>
 
           {/* Clinical, Esthetic, Trichology Treatments (Ivory theme) */}
-          <Tratamientos />
+          <LazyLoad rootMargin="400px">
+            <Tratamientos />
+          </LazyLoad>
 
           {/* Verified Patient Reviews (White-warm card carousel/grid) */}
-          <Resenas />
+          <LazyLoad rootMargin="400px">
+            <Resenas />
+          </LazyLoad>
 
           {/* Doctor and Specialist experts (Ivory theme) */}
-          <Expertos />
+          <LazyLoad rootMargin="400px">
+            <Expertos />
+          </LazyLoad>
         </Suspense>
       </main>
 
       {/* Footer & Contact & Legal Medical Disclaimer (Black premium theme) */}
       <Suspense fallback={null}>
-        <Footer />
+        <LazyLoad rootMargin="800px">
+          <Footer />
+        </LazyLoad>
       </Suspense>
 
       {/* Floating high-conversion WhatsApp support trigger */}
