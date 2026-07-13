@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, PhoneCall } from "lucide-react";
 
 export default function Header() {
@@ -48,12 +49,11 @@ export default function Header() {
             aria-label="Dermavida Inicio"
           >
             <img
-              src="https://wsrv.nl/?url=https://lh3.googleusercontent.com/d/1pqRaB6_FskBVDOvBKka2ktKbMenOWCBu&w=200&q=70&output=webp"
+              src="https://lh3.googleusercontent.com/d/1pqRaB6_FskBVDOvBKka2ktKbMenOWCBu"
               alt="Dermavida Logo"
               width="180"
               height="64"
               referrerPolicy="no-referrer"
-              fetchPriority="high"
               className="h-12 md:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
             />
           </a>
@@ -103,20 +103,26 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Drawer Overlay using Tailwind transitions */}
-      <div 
-        className={`fixed inset-0 z-30 transition-opacity duration-300 md:hidden ${isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
-      >
-        <div 
-          className="absolute inset-0 bg-black-pure/45 backdrop-blur-sm"
-          onClick={() => setIsOpen(false)}
-        />
-        
-        {/* Drawer Panel */}
-        <div
-          className={`absolute top-0 right-0 bottom-0 w-4/5 max-w-sm bg-white-warm p-8 pt-24 shadow-2xl flex flex-col justify-between border-l border-gold-primary/15 transition-transform duration-300 ease-out ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
-          onClick={(e) => e.stopPropagation()}
-        >
+      {/* Mobile Drawer Overlay using AnimatePresence */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-30 bg-black-pure/45 backdrop-blur-sm md:hidden"
+            onClick={() => setIsOpen(false)}
+          >
+            {/* Drawer Panel */}
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="absolute top-0 right-0 bottom-0 w-4/5 max-w-sm bg-white-warm p-8 pt-24 shadow-2xl flex flex-col justify-between border-l border-gold-primary/15"
+              onClick={(e) => e.stopPropagation()}
+            >
               {/* Links list */}
               <div className="flex flex-col gap-6">
                 <span className="text-xs font-semibold text-gold-primary uppercase tracking-[0.2em] mb-2 block border-b border-gold-primary/10 pb-2">
@@ -152,8 +158,10 @@ export default function Header() {
                   RESERVAR POR WHATSAPP
                 </a>
               </div>
-            </div>
-      </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

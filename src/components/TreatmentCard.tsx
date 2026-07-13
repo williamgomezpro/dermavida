@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "motion/react";
 import { Shield, Sparkles, Scissors, Zap, Check } from "lucide-react";
 import { Treatment } from "../types";
 
@@ -22,7 +23,12 @@ export default function TreatmentCard({ treatment, index }: TreatmentCardProps) 
   const waUrl = `https://wa.me/56933821258?text=${encodeURIComponent(treatment.waMessage)}`;
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
+      whileHover={{ y: -8 }}
       className="group relative flex flex-col justify-between bg-white-warm/85 border border-gold-primary/15 rounded-3xl p-8 shadow-gold-subtle hover:shadow-gold-hover transition-all duration-500 overflow-hidden"
     >
       {/* Subtle shine effect on hover */}
@@ -84,6 +90,6 @@ export default function TreatmentCard({ treatment, index }: TreatmentCardProps) 
           <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
         </svg>
       </a>
-    </div>
+    </motion.div>
   );
 }

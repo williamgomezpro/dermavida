@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "motion/react";
 import { UserCheck, Calendar } from "lucide-react";
 import { Expert } from "../types";
 
@@ -16,7 +17,11 @@ export default function ExpertCard({ expert, index }: ExpertCardProps) {
   )}`;
 
   return (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: index * 0.15, ease: "easeOut" }}
       className="group bg-white-warm border border-gold-primary/10 rounded-3xl overflow-hidden shadow-gold-subtle hover:shadow-gold-hover transition-all duration-500 flex flex-col h-full"
     >
       {/* Image container with elegant background */}
@@ -79,6 +84,6 @@ export default function ExpertCard({ expert, index }: ExpertCardProps) {
           <span>Quiero una evaluación</span>
         </a>
       </div>
-    </div>
+    </motion.div>
   );
 }

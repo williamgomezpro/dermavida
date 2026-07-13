@@ -59,15 +59,15 @@ export default function Footer() {
 
           {/* Col 2: Navigation (2 cols) */}
           <div className="md:col-span-2 space-y-4 text-left">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-gold-primary font-semibold">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-gold-primary font-semibold">
               Navegación
-            </h2>
+            </h4>
             <ul className="space-y-2.5">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-sm font-light text-marfil/80 hover:text-gold-soft transition-colors duration-300"
+                    className="text-sm font-light text-marfil/60 hover:text-gold-soft transition-colors duration-300"
                   >
                     {link.name}
                   </a>
@@ -78,10 +78,10 @@ export default function Footer() {
 
           {/* Col 3: Contact Details (3 cols) */}
           <div className="md:col-span-3 space-y-4 text-left">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-gold-primary font-semibold">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-gold-primary font-semibold">
               Contacto
-            </h2>
-            <ul className="space-y-3 text-sm font-light text-marfil/90">
+            </h4>
+            <ul className="space-y-3 text-sm font-light text-marfil/75">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold-primary mt-0.5 flex-shrink-0" />
                 <span>
@@ -111,22 +111,22 @@ export default function Footer() {
 
           {/* Col 4: Horarios (3 cols) */}
           <div className="md:col-span-3 space-y-4 text-left">
-            <h2 className="text-xs uppercase tracking-[0.2em] text-gold-primary font-semibold">
+            <h4 className="text-xs uppercase tracking-[0.2em] text-gold-primary font-semibold">
               Horario de Atención
-            </h2>
-            <ul className="space-y-3 text-sm font-light text-marfil/90">
+            </h4>
+            <ul className="space-y-3 text-sm font-light text-marfil/75">
               <li className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-gold-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-white-warm">Lunes a Viernes</p>
-                  <p className="text-xs text-marfil/80">09:00 a 19:00 hrs</p>
+                  <p className="text-xs text-marfil/60">09:00 a 19:00 hrs</p>
                 </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Clock className="w-4 h-4 text-gold-primary mt-0.5 flex-shrink-0" />
                 <div>
                   <p className="font-semibold text-white-warm">Sábado</p>
-                  <p className="text-xs text-marfil/80">Con reserva de hora previa</p>
+                  <p className="text-xs text-marfil/60">Con reserva de hora previa</p>
                 </div>
               </li>
             </ul>
@@ -138,14 +138,14 @@ export default function Footer() {
         <div className="py-6 border-b border-gold-primary/10">
           <div className="max-w-4xl flex items-start gap-3 bg-cafe/40 p-4 rounded-xl border border-gold-primary/15">
             <ShieldCheck className="w-5 h-5 text-gold-primary flex-shrink-0 mt-0.5" />
-            <p className="text-[11px] md:text-xs font-light leading-relaxed text-marfil/80">
+            <p className="text-[11px] md:text-xs font-light leading-relaxed text-marfil/60">
               <span className="font-semibold text-white-warm">Aviso ético:</span> La información contenida en este sitio web es exclusivamente de carácter informativo y promocional. En ningún caso reemplaza o sustituye una evaluación clínica, diagnóstico o tratamiento médico formal realizado presencialmente por un especialista calificado.
             </p>
           </div>
         </div>
 
         {/* Copyright, author credits */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-light text-marfil/60">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-light text-marfil/40">
           <p>&copy; {currentYear} DERMAVIDA. Todos los derechos reservados.</p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-gold-soft transition-colors">Políticas de Privacidad</a>

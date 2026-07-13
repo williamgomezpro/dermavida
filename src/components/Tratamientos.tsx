@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import SectionTitle from "./SectionTitle";
 import TreatmentCard from "./TreatmentCard";
 import { Treatment } from "../types";
@@ -95,13 +96,17 @@ export default function Tratamientos() {
         </div>
 
         {/* Dynamic Trust Footnote */}
-        <div
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, delay: 0.5 }}
           className="mt-16 text-center"
         >
           <p className="text-xs md:text-sm text-cafe/50 font-light italic max-w-2xl mx-auto leading-relaxed">
             * Importante: Los procedimientos médicos y estéticos de Dermavida están sujetos a una evaluación profesional previa realizada por nuestras especialistas clínicas acreditadas.
           </p>
-        </div>
+        </motion.div>
 
       </div>
     </section>
